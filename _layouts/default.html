@@ -1,0 +1,14 @@
+---
+layout: compress
+---
+
+<!DOCTYPE html>
+<html lang="en" class="initialized">
+    {% assign url = page.url|remove:'index.html' %}
+    {% include head.html %}
+    <body class="-full-vh is-loaded is-active">
+        {% include header.html %}
+        <main class="js-main main -full">{{ content }}</main>
+        {% include footer.html %}
+    </body>
+</html>

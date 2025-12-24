@@ -1,0 +1,68 @@
+---
+layout: compress
+---
+
+<!DOCTYPE html>
+<html lang="en">
+    {% assign url = page.url|remove:'index.html' %}
+    {% include head.html %}
+    <body>
+        {{ content }}
+        <script>
+            window.CMS_CONFIGURATION = "/admin/config.yml";
+          </script>
+          <script src="https://unpkg.com/decap-cms@3.0.0/dist/decap-cms.js"></script>
+          <script>
+            const h = window.h;
+          
+            const ListPreview = ({ entry }) => {
+              const items = entry.getIn(["data", "items"]) || [];
+          
+              return h(
+                "div",
+                { className: "custom-preview-wrapper" },
+                items.map((item, index) =>
+                  h(
+                    "div",
+                    {
+                      key: index,
+                      className: "preview-item",
+                      style: {
+                        marginBottom: "2rem",
+                        borderBottom: "1px solid #ccc",
+                        paddingBottom: "1rem"
+                      }
+                    },
+                    [
+                      item.get("photo") &&
+                        h("img", {
+                          src: item.get("photo"),
+                          alt: item.get("title") || "Preview",
+                          style: {
+                            width: "100%",
+                            marginBottom: "1rem"
+                          }
+                        }),
+                      item.get("title") && h("h3", {}, item.get("title")),
+                      item.get("location") &&
+                        h("p", {}, ["Location: ", h("strong", {}, item.get("location"))]),
+                      item.get("year") &&
+                        h("p", {}, ["Year: ", h("strong", {}, item.get("year"))])
+                    ]
+                  )
+                )
+              );
+            };
+          
+            CMS.registerPreviewTemplate("spaces", ListPreview);
+            CMS.registerPreviewTemplate("lifestyle", ListPreview);
+            CMS.registerPreviewTemplate("featured", ListPreview);
+          </script>
+          
+          
+          <script>
+            CMS.registerPreviewStyle("/admin/preview.css");
+          </script>
+
+    </body>
+</html>

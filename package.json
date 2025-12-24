@@ -1,0 +1,108 @@
+{
+  "title": "Portfolio",
+  "name": "Luke & Mallory",
+  "description": "The portfolio of Luke & Mallory",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "start": "npx concurrently \"npm run watch:js\" \"npm run watch:sass\" \"bundle exec jekyll serve\"",
+    "watch:js": "export NODE_ENV=sandbox ; npx webpack --env sandbox --config webpack.config.js --watch",
+    "watch:sass": "npx chokidar \"source/sass/**/*.scss\" -c \"npm run build:sass\"",
+    "prebuild": "npm run",
+    "build": "npm run build:sass ; npm run build:bundle ; npm run static:build ; npm run static:gzip",
+    "build:netlify": "npm run build:sass ; npm run build:bundle ; npm run static:build ; npm run static:gzip ; netlify deploy",
+    "build:sass": "sass --style 'compressed' ./source/sass/screen.scss ./static/css/screen.css",
+    "build:bundle": "export NODE_ENV=production ; npx webpack --env production",
+    "build:hobo": "cd ./node_modules/properjs-hobo && npm install && npm run build -- 'is eq not one next prev attr last first index parent filter detach append remove trigger prepend closest children removeAttr toggleClass'",
+    "static:build": "export NODE_ENV=production",
+    "static:gzip": "export NODE_ENV=production",
+    "lint": "npx eslint"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.17.2",
+    "@babel/eslint-parser": "^7.17.0",
+    "@babel/plugin-transform-runtime": "^7.17.0",
+    "@babel/preset-env": "^7.16.11",
+    "babel-loader": "^8.2.5",
+    "browser-sync": "^3.0.3",
+    "chokidar-cli": "^3.0.0",
+    "compression": "^1.7.2",
+    "concurrently": "^7.2.0",
+    "css-loader": "^7.1.2",
+    "eslint": "^7.32.0",
+    "eslint-loader": "^4.0.2",
+    "eslint-plugin-import": "^2.26.0",
+    "eslint-webpack-plugin": "^3.1.1",
+    "fg-loadjs": "^1.1.0",
+    "html-minimizer-webpack-plugin": "^5.0.0",
+    "html-webpack-plugin": "^5.6.3",
+    "jekyll": "^3.0.0-beta1",
+    "lint-staged": "^12.4.1",
+    "node-gzip": "^1.1.2",
+    "sass": "^1.83.4",
+    "sass-loader": "^16.0.4",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.72.1",
+    "webpack-cli": "^4.9.2"
+  },
+  "dependencies": {
+    "gsap": "file:gsap-bonus.tgz",
+    "paramalama": "~0.2",
+    "properjs-controller": "~0.2",
+    "properjs-debounce": "^0.2.0",
+    "properjs-easing": "~0.2",
+    "properjs-hobo": "^0.3.23",
+    "properjs-imageloader": "^0.3.1",
+    "properjs-mediabox": "~0.3",
+    "properjs-pagecontroller": "^0.5.0",
+    "properjs-resizecontroller": "^0.2.2",
+    "properjs-router": "^0.3.7",
+    "properjs-scrollcontroller": "^0.3.0",
+    "properjs-throttle": "^0.3.0"
+  },
+  "lint-staged": {
+    "source/js/**/*.js": "npm run lint"
+  },
+  "eslintConfig": {
+    "parser": "@babel/eslint-parser",
+    "settings": {},
+    "env": {
+      "browser": true,
+      "es2021": true,
+      "node": true
+    },
+    "plugins": [],
+    "extends": [
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "ecmaFeatures": {}
+    },
+    "ignorePatterns": [
+      "node_modules"
+    ],
+    "rules": {}
+  },
+  "babel": {
+    "presets": [
+      "@babel/preset-env"
+    ],
+    "plugins": [
+      "@babel/plugin-transform-runtime"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://jordansowers@bitbucket.org/jordansowers/lukeandmallory.git"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "Jordan Sowers",
+      "email": "hello@jordansowers.com",
+      "url": "http://jordansowers.com"
+    }
+  ],
+  "readmeFilename": "README.md"
+}

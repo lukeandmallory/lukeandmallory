@@ -1,0 +1,248 @@
+/******************************************************************************
+ * Router States
+*******************************************************************************/
+
+.main{
+    transition: opacity $base-duration ease-in-out;
+    opacity:1;
+}
+
+.is-inactive .main{
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/******************************************************************************
+ * Document States
+*******************************************************************************/
+
+.scrollstop{
+    overflow: hidden;
+    max-height: 100vh;
+}
+
+.plate{
+    opacity: 0;
+    transition: opacity $long-duration $ease;
+
+    &.is-active{opacity: 1;}
+}
+
+
+/******************************************************************************
+ * Image States
+*******************************************************************************/
+
+/* focus Overlay */
+.focus-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width:100%;
+    height: 100vh;
+    background: $white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    z-index: $z_layer_08;
+
+}
+
+
+.focus-content {
+    position: relative;
+    width:100%; 
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+
+@media only screen and (min-width: $break-l){
+
+
+    .focus-content {
+        position: relative;
+        max-width: 90vw;
+        max-height: 90vh;
+        &.portrait{
+            max-height: 75%;
+            width:100%;
+            object-fit: contain;
+            max-width: calc(100% - ($grid-gap-s * 2));
+        }
+    }
+    
+
+}
+
+
+/******************************************************************************
+ * Stagger Fade Elements 
+*******************************************************************************/
+
+.stagger-fade{opacity:0;}
+
+
+
+
+
+/******************************************************************************
+ * Meta Fields & Close 
+*******************************************************************************/
+
+
+.meta-fields{
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: calc($grid-gap-s / 2);
+    column-gap: $grid-gap-s; 
+    
+    .grid-col-1{
+        flex-basis: calc( (100% / 4 ) - #{$grid-gap-s} + (#{$grid-gap-s} / 4));
+	    max-width: calc( (100% / 4 ) - #{$grid-gap-s} + (#{$grid-gap-s} / 4));
+        &:nth-child(3n){
+            flex-basis: 100%;
+            max-width: 100%;
+        }
+        &:last-child{
+            flex-basis: 100%;
+            max-width: 100%;
+        }
+    }
+}
+
+.close {
+    position: fixed;
+    top: calc($grid-gap-s);
+    right: calc($grid-gap-s);
+    cursor: pointer;
+    z-index: $z_layer_04;
+}
+
+
+@media only screen and (min-width: $break-m){
+
+    .close {
+        top: calc($grid-gap-m);
+        right: calc($grid-gap-m);
+    }
+}
+
+
+@media only screen and (min-width: $break-l){
+
+    .meta-fields{
+        flex-wrap: nowrap;
+        column-gap: $grid-gap-s; 
+        
+        .grid-col-1{
+            flex-basis: calc( (100% / 4 ) - #{$grid-gap-s} + (#{$grid-gap-s} / 4));
+            max-width: calc( (100% / 4 ) - #{$grid-gap-s} + (#{$grid-gap-s} / 4));
+        }
+
+    }
+
+    .close {
+        top: calc($grid-gap-l);
+        right: calc($grid-gap-l);
+    }
+}
+
+
+
+@media only screen and (min-width: $break-xl){
+
+    .close {
+        top: calc($grid-gap-xl);
+        right: calc($grid-gap-xl);
+    }
+}
+
+
+@media only screen and (min-width: $break-xxl){
+
+    .close {
+        top: calc($grid-gap-xxl);
+        right: calc($grid-gap-xxl);
+    }
+}
+
+
+
+
+
+/******************************************************************************
+ * Focus Image for Overlay Gallery
+*******************************************************************************/
+
+
+.focus-overlay.visible {
+    visibility: visible;
+}
+
+
+.focus-img {
+    width:100%;
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    transform: translateY(30px);
+}
+
+
+@media only screen and (min-width: $break-l){
+
+    .focus-img{
+        max-width: 90%;
+        max-height: 85vh;
+        object-fit: contain;
+        transform: translateY(30px);
+    }
+
+}
+
+
+
+.img-meta {
+    position: fixed;
+    z-index: $z_layer_03;
+    top: 0px;
+    left: 0px;
+}
+
+
+
+/******************************************************************************
+ * Navigation within Overlay Gallery 
+*******************************************************************************/
+
+
+.nav-area {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 10;
+}
+
+.nav-prev {
+    left: 0;
+
+}
+
+.focus-active .nav-prev {
+    cursor: w-resize;
+}
+
+.nav-next {
+    right: 0;
+ 
+}
+
+.focus-active .nav-next {
+    cursor: e-resize;
+}
+

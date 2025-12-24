@@ -1,0 +1,28 @@
+---
+layout: default
+title: Spaces — Luke & Mallory Photography
+facebook-title: Luke & Mallory
+facebook-image: https://lukeandmallory.com/img/assets/thumbnail.png
+---
+<ul class="js-gallery flexbox grid-col-lrg img-grid-gap -full flex-align-start flex-wrap">
+    {% for post in site.posts %}
+        {% if post.path contains '/spaces/' %}
+            {% for item in post.items %}
+                <li class="js-img-zoom js-simple-stagger-fade grid-col stagger-fade grid-col-item">
+                    <div class="ratio-container">
+                        <img 
+                            src="{{ item.photo }}?tr=w-1200,f-auto,q-auto"
+                            alt="{{ post.meta }}" 
+                            data-location="{{ item.location }}" 
+                            data-detail="{{ item.title }}" 
+                            data-year="{{ item.year }}"
+                            data-focus-1200="{{ item.photo }}?tr=w-1800,f-auto,q-auto"
+                            data-focus-1600="{{ item.photo }}?tr=w-2000,f-auto,q-auto"
+                            data-focus-2000="{{ item.photo }}?tr=w-2000,f-auto,q-auto"
+                            class="js-lazy-hi-res-image">
+                    </div>
+                </li>
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+</ul>

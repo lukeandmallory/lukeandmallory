@@ -1,0 +1,56 @@
+---
+layout: default
+title: Information
+facebook-title: Luke & Mallory Photography
+facebook-image: https://lukeandmallory.com/img/assets/thumbnail.png
+---
+
+<div class="js-information information flexbox -full">
+    <div class="js-information-container information-container flexbox flex-stack grid-gap">
+        <div class="flexbox grid-gap flex-stack -full">
+            <h2 class="flexbox h2  grid-col-9"><span class="text-container ">{% for post in site.posts %}{% if post.path contains '/information' %}{{ post.bio }}{% endif %}{% endfor %}</span></h2>
+            <h2 class="flexbox h2 grid-col-10 grid-gap -full contact">
+                <span class="grid-col-6 text-container"><span class="-text--indent-right">E.</span> <a href="mailto:{% for post in site.posts %}{% if post.path contains '/information' %}{{ post.email }}{% endif %}{% endfor %}" class="a">{% for post in site.posts %}{% if post.path contains '/information' %}{{ post.email }}{% endif %}{% endfor %}</a></span>
+                <span class="grid-col-6 text-container"><span class="-text--indent-right">I.</span> <a href="{% for post in site.posts %}{% if post.path contains '/information' %}{{ post.instagram_url }}{% endif %}{% endfor %}" class="a" target="_blank">{% for post in site.posts %}{% if post.path contains '/information' %}{{ post.instagram_username }}{% endif %}{% endfor %}</a></span>
+            </h2>
+        </div>
+
+        <div class="accolades flexbox grid-gap grid-col-10 -full">
+            <div class="flexbox flex-stack grid-gap grid-col-6">
+                <h3 class="text-container">{% for post in site.posts %}{% if post.path contains '/information' %}{{ post.clients_title }}{% endif %}{% endfor %}</h3>
+                <ul>
+                    {% for post in site.posts %}
+                        {% if post.path contains '/information' %}
+                            {% for item in post.clients_list %}
+                            <li class="-grey text-container">{{item.client}}</li>
+                            {% endfor %}
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="flexbox flex-stack grid-gap grid-col-6">
+                <h3 class="text-container">{% for post in site.posts %}{% if post.path contains '/information' %}{{ post.press_title }}{% endif %}{% endfor %}</h3>
+                <ul>
+                    {% for post in site.posts %}
+                        {% if post.path contains '/information' %}
+                            {% for item in post.press_list %}
+                            <li class="-grey text-container">{{item.press}}</li>
+                            {% endfor %}
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>           
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- <div clas="flexbox grid-col-11 grid-gap">
+    <h2 class="flexbox h2">Luke & Mallory is a husband-and-wife photography duo based in Portland, Oregon. As technical creatives, we bring the same thoughtful approach to every project—whether capturing stunning spaces for designers and architects or creating lifestyle content for brand campaigns. Our goal? To craft images that are clean, tell a story, and spark the imagination</h2>
+    <h2 class="flexbox h2">
+        <span class="">E. hello@luke&mallory.com</span>
+        <span class="">T. hello@luke&mallory.com</span>
+    </h2>
+</div> -->

@@ -1,0 +1,22 @@
+---
+layout: default
+title: Luke & Mallory Photography
+facebook-title: Luke & Mallory Photography
+facebook-image: https://lukeandmallory.com/img/assets/thumbnail.png
+---
+
+<div class="js-featured js-reveal featured">
+    {% for post in site.posts %}
+        {% if post.path contains '/featured' %}
+            {% for item in post.items %}
+                <a href="/{{ item.type }}" class="js-featured-img ratio-container" style="z-index: -1;">
+                    <img   
+                    data-orientation="true" 
+                    src="{{ item.photo | replace: '/upload/', '/upload/w_1000/' }}" 
+                    alt="{{ post.meta }}" 
+                    class="featured-img">
+                </a>
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+</div>

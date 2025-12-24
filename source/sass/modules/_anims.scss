@@ -1,0 +1,67 @@
+/******************************************************************************
+ * Animations
+*******************************************************************************/
+.animate {
+    opacity: 0;
+    transition: opacity $base-duration $ease-three;
+
+    &.is-animate {
+        opacity: 1;
+        transform: translate3d( 0, 0, 0 );
+        }
+    &.is-static {
+        transition-duration: 0ms;
+        }
+}
+
+
+/******************************************************************************
+ * Intro Animations
+*******************************************************************************/
+
+.-fade-item{opacity: 0;}
+
+
+/******************************************************************************
+ * Flashing Element
+*******************************************************************************/
+
+.is-flashing {
+    animation: flash $long-duration linear infinite;
+  }
+  
+  @keyframes flash {
+    50% {
+      opacity: 0;
+    }
+  }
+
+
+/******************************************************************************
+* Load Bar
+*******************************************************************************/
+
+.load-bar {
+  font-size: 0;
+  height: 5px;
+  left: 0;
+  position: fixed;
+  text-align: left;
+  top: 0;
+  transform: translate3d( 0, 0, 0 );
+  transition: transform .6s $ease;
+  width: 100%;
+  z-index: $z_layer_infront;
+
+  &.is-done {
+    transform: translate3d( 0, -100%, 0 );
+  }
+}
+
+.bar-inner {
+  background-color: $black;
+  display: inline-block;
+  height: 100%;
+  width: 0;
+}
+

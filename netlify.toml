@@ -1,0 +1,5 @@
+[build]
+  command = "bundle install && jekyll build"
+  functions = "functions"
+  publish = "static"
+  environment = { RUBY_VERSION = "3.2.2" }

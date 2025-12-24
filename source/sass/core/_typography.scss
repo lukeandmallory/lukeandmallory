@@ -1,0 +1,73 @@
+/******************************************************************************
+ * Paragraphs
+*******************************************************************************/
+.p,
+.li{
+    @include p();
+    em { font-style: italic;  }
+    strong { font-weight: bold; }
+}
+
+.p + .p{ margin-top: 1em; }
+
+/******************************************************************************
+ * Links
+*******************************************************************************/
+
+.a{
+    @include a();
+    color: $black;
+}
+
+.is-hoverable {
+  .a:not(.active):hover {
+    color: $grey;
+  }
+}
+
+/******************************************************************************
+ * Headlines
+*******************************************************************************/
+
+.h1{ @include h1();}
+.h2{ @include h2();}
+.h3{ @include h3();}
+.h4{ @include h4();}
+
+@media only screen and (min-width: $break-l){
+    body{font-size: 14px;}
+    .p{font-size: 14px;}
+    .h1{font-size: 182px;}
+    .h2{font-size: 22px;}
+    .h4{font-size: 14px;}
+}
+
+
+@media only screen and (min-width: $break-xxl){
+  body{font-size: 16px;}
+  .p{font-size: 16px;}
+  .h1{font-size: 182px;}
+  .h2{font-size: 24px;}
+  .h4{font-size: 16px;}
+}
+
+
+@media only screen and (min-width: $break-xxxl){
+  .h2{font-size: 32px;}
+}
+
+
+
+/******************************************************************************
+ * Masked Typography
+*******************************************************************************/
+
+
+
+  .-masked-text {
+    overflow: hidden;
+  }
+  
+
+
+

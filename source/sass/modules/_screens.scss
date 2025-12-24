@@ -1,0 +1,24 @@
+.screen {
+    background-color: $white;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transition: opacity $long-duration $ease,
+                z-index $long-duration $ease,
+                visibility $long-duration $ease;
+    visibility: hidden;
+    z-index: $z_layer_behind;
+
+    &.is-active {
+        opacity: 1;
+        visibility: visible;
+        z-index: $z_layer_infront;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+}

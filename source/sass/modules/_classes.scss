@@ -1,0 +1,184 @@
+/******************************************************************************
+ * Header
+*******************************************************************************/
+
+.header{
+    position: fixed;
+    top:0;
+    right:0;
+    z-index: $z_layer_02;
+}
+
+
+
+/******************************************************************************
+ * Information
+*******************************************************************************/
+
+.information{
+    flex-basis: 100%;
+    max-width: 100%;
+    padding-left:$grid-gap-s;
+    padding-right:$grid-gap-s;
+    padding-bottom:calc($grid-gap-s * 7);
+    .accolades{
+        margin-top: calc($grid-gap-s * 3);
+    }
+    .contact{
+        flex-direction: column;
+    }
+} 
+
+.information-container {
+    flex-basis: 100%;
+    max-width: 100%;
+    .grid-col-6,
+    .grid-col-9{
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+}
+
+
+
+@media only screen and (min-width: $break-m){
+
+    .information{
+        justify-content: end;
+        padding-left:$grid-gap-m;
+        padding-right:$grid-gap-m;
+        padding-bottom:calc($grid-gap-m * 7);
+        .accolades{
+            margin-top: calc($grid-gap-m * 2);
+        }
+        .contact{
+            flex-direction: row;
+        }
+    } 
+    
+}
+
+
+
+
+
+@media only screen and (min-width: $break-l){
+
+
+    .information{
+        padding-left:$grid-gap-l;
+        padding-right:$grid-gap-l;
+        padding-bottom:calc($grid-gap-l * 7);
+        .accolades{
+            margin-top: calc($grid-gap-l * 2);
+        }
+        .contact{
+            flex-direction: column;
+        }
+    } 
+
+    .information-container{
+        flex-basis: calc( (100% / 2 ) - #{$grid-gap-l} + (#{$grid-gap-l} / 2));
+        max-width: calc( (100% / 2 ) - #{$grid-gap-l} + (#{$grid-gap-l} / 2));            
+    }
+
+}
+
+
+
+
+@media only screen and (min-width: $break-xl){
+
+
+    .information{
+        padding-bottom:calc($grid-gap-xl * 7);
+        padding-left: 0;
+        padding-right:0;
+        .accolades{
+            margin-top: calc($grid-gap-xl * 2);
+        }
+        .contact{
+            flex-direction: row;
+        }
+
+    } 
+
+
+    .information-container{
+        flex-basis: calc( (100% / 2 ) - #{$grid-gap-xl} + (#{$grid-gap-xl} / 2));
+        max-width: calc( (100% / 2 ) - #{$grid-gap-xl} + (#{$grid-gap-xl} / 2));
+
+        .grid-col-9 {
+            flex-basis: calc( (100% / 1.0909090 ) - #{$grid-gap-xl} + (#{$grid-gap-xl} / 1.0909090));
+            max-width: calc( (100% / 1.0909090 ) - #{$grid-gap-xl} + (#{$grid-gap-xl} / 1.0909090));
+        }
+
+        .grid-col-10 {
+            flex-basis: calc( (100% / 1.1000 ) - #{$grid-gap-xl} + (#{$grid-gap-xl} / 1.1000));
+            max-width: calc( (100% / 1.1000 ) - #{$grid-gap-xl} + (#{$grid-gap-xl} / 1.10000));
+        }
+            
+    }
+   
+
+}
+
+
+@media only screen and (min-width: $break-xxl){
+
+
+    .information{
+        padding-bottom:calc($grid-gap-xxl * 7);
+        .accolades{
+            margin-top: calc($grid-gap-xxl * 3);
+        }
+        .contact{
+            flex-direction: row;
+        }
+    } 
+    
+
+    .information-container{
+        flex-basis: calc( (100% / 2 ) - #{$grid-gap-xxl} + (#{$grid-gap-xxl} / 2));
+        max-width: calc( (100% / 2 ) - #{$grid-gap-xxl} + (#{$grid-gap-xxl} / 2));
+
+        .grid-col-9 {
+            flex-basis: calc( (100% / 1.3333 ) - #{$grid-gap-xxl} + (#{$grid-gap-xxl} / 1.3333));
+            max-width: calc( (100% / 1.3333 ) - #{$grid-gap-xxl} + (#{$grid-gap-xxl} / 1.3333));
+        }
+        .grid-col-10 {
+            flex-basis: calc( (100% / 1.1000 ) - #{$grid-gap-xxl} + (#{$grid-gap-xxl} / 1.1000));
+            max-width: calc( (100% / 1.1000 ) - #{$grid-gap-xxl} + (#{$grid-gap-xxl} / 1.10000));
+        }
+    }
+    
+}
+
+
+
+
+@media only screen and (min-width: $break-xxl){
+
+
+    .information-container{
+
+        .grid-col-9 {
+            flex-basis: calc( (100% / 1.2 ) - #{$grid-gap-xxl} + (#{$grid-gap-xxl} / 1.2));
+            max-width: calc( (100% / 1.2 ) - #{$grid-gap-xxl} + (#{$grid-gap-xxl} / 1.2));
+        }
+    }
+    
+}
+
+
+
+
+
+// .is-information-page .header{position: relative;}
+
+/******************************************************************************
+ * Footer
+*******************************************************************************/
+.footer {}
+
+

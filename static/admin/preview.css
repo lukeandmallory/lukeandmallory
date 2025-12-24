@@ -1,0 +1,34 @@
+.custom-preview-wrapper,
+.list-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.preview-item {
+  flex: 0 0 calc(33.333% - 1rem); /* Account for gap */
+  box-sizing: border-box;
+  border-bottom:none !important;
+}
+
+
+.preview-item img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* preview.css */
+.custom-preview-wrapper .preview-item {
+  background: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+}
+
+.custom-preview-wrapper img {
+  width: 100% !important;
+  height: auto;
+  display: block;
+}

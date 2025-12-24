@@ -1,0 +1,232 @@
+/******************************************************************************
+ * Display
+*******************************************************************************/
+.-wrap-copy {
+    display: inline-block;
+    width: 100%;
+    }
+.-vtop {
+    vertical-align: top;
+    }
+.-vbot {
+    vertical-align: bottom;
+    }
+.-full {
+    width: 100%;
+    }
+.-full-s{
+    width:100%;
+    }
+.-full-vh {
+    height:100vh;
+    min-height: -webkit-fill-available;
+    }
+.-full-vh-s {
+    height:100vh;
+    min-height: -webkit-fill-available;
+    }
+.-tall {
+    height: 100%;
+    }
+.-auto {
+    height: auto;
+    }
+.-block {
+    display: block;
+    }
+.-inline-block {
+    display: inline-block;
+    }
+.-hidden{
+    display: none;
+    }
+.-transparent{
+    opacity: 0;
+  }
+.-o-hidden{
+    overflow: hidden;
+    }
+.-o-hidden-y{
+    overflow-y: hidden;
+    }
+.-masked {
+    display: table;
+    transform: translate3d(0, 110%, 0);
+    line-height: 1.1;
+    }
+.-relative{
+    position: relative
+    }
+.-absolute{
+    position: absolute
+    }
+.-fixed{
+    position: fixed
+    }
+.-overflow-x-scroll{
+    overflow-x: scroll;
+    }
+.-hidden-s{
+    display: none;   
+    }
+
+    
+@media only screen and ( min-width: $break-xl) {
+    
+    .-hidden-s{display: block;}
+    .-hidden-l{display: none;}
+    .-full-vh-s{height: auto;}
+
+}
+
+
+
+
+/******************************************************************************
+ * Background
+*******************************************************************************/
+.-cover {
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    }
+.-cover--top {
+    background-position: 50% 0;
+    }
+.-cover--right {
+    background-position: 100% 50%;
+    }
+.-cover--bottom {
+    background-position: 50% 100%;
+    }
+.-cover--left {
+    background-position: 0 50%;
+    }
+
+
+/******************************************************************************
+ * Position
+*******************************************************************************/
+.-top {
+    top:0;
+    }
+.-left{
+    left:0;
+    }
+.-right{
+    right:0;
+    }
+
+/******************************************************************************
+ * Borders
+*******************************************************************************/
+.-border{
+    border: 1px solid $black;
+    }
+.-border-top{
+    border-top: 1px solid $black;
+    }
+.-border-bottom{
+    border-bottom: 1px solid $black;
+    }
+    
+/******************************************************************************
+ * Typography
+*******************************************************************************/
+.-text--center {
+    text-align: center;
+    }
+.-text--right {
+    text-align: right;
+    }
+.-text--justified {
+    text-align: justify;
+    }
+.-text--left {
+    text-align: left;
+    }
+.-text--uppercase {
+    text-transform: uppercase;
+    }
+.-text--default {
+    text-decoration: none;
+    }
+.-text--line-through {
+    text-decoration: line-through;
+    }
+.-text--push{
+    margin-left: 10%;
+    }
+.-text--indent-width{
+    width: 2.5vw;
+    }    
+.-index--indent-width{
+    width: 9vw;
+    }  
+.-text--indent{
+    text-indent: 10%;
+    }
+.-line-height-reset {
+    line-height:.75;
+    }
+.-black {
+    color: $black;
+    }
+.-white {
+    color: $white;
+    }
+.-grey{
+    color: $grey;
+    }
+.-fzero {
+    font-size: 0;
+    }
+
+
+
+
+@media only screen and ( min-width: $break-l) {
+
+    .-index--indent-width{width: 2vw;}  
+
+    .-text--indent-width{width: 1.5vw;} 
+
+}
+    
+
+
+/******************************************************************************
+ * Forms
+*******************************************************************************/
+
+::-webkit-input-placeholder {
+    color: $white;
+}
+::placeholder {
+    color: $white;
+}
+
+.-pointer{cursor: pointer}
+
+.-no-pointer{cursor: default}
+
+.-no-p-events{pointer-events: none;}
+
+
+/******************************************************************************
+ * Browser
+*******************************************************************************/
+
+::-moz-selection {
+    color: $black;
+    }
+::selection {
+    color: $black;
+    }
+.ios .screen ::-webkit-scrollbar,
+::-webkit-scrollbar {
+    height: 0 !important;
+    width: 0 !important;
+    display: none;
+    }
+    

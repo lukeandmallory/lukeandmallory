@@ -1,0 +1,66 @@
+/******************************************************************************
+ * Fonts: Util
+*******************************************************************************/
+@mixin font-normal() {
+    font-stretch: normal;
+    font-style: normal;
+}
+
+
+/******************************************************************************
+ * Fonts: Styles
+*******************************************************************************/
+@mixin font-sans() {
+    font-family: $font-family-sans;
+    @include font-normal();
+}
+
+//Test 
+
+
+/******************************************************************************
+ * Type
+*******************************************************************************/
+@mixin p() {
+    font-size: 14px;
+    font-weight: normal;
+}
+@mixin a() {
+    color: inherit;
+    text-decoration: none;
+    transition: $base-duration color;
+    cursor: pointer;
+}
+@mixin h1() {
+    font-size: 125px;
+    line-height: .75;
+    letter-spacing: -2px;
+    font-family: $font-family-sans-semibold;
+}
+@mixin h2() {
+    font-size: 20px;
+    line-height: 1.1;
+    font-family: $font-family-sans-semibold;
+}
+@mixin h3() {
+    font-size: 24px;
+    line-height: 1;
+    font-family: $font-family-sans-semibold;
+}
+@mixin h4() {
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: -.25px;
+    // text-transform: uppercase;
+    font-family: $font-family-sans-semibold;
+}
+
+
+/******************************************************************************
+ * Image Aspect Ratio Calc
+*******************************************************************************/
+
+@mixin aspect-ratio($width, $height) {
+    padding-top: ($height / $width) * 100% ;
+  }
+  

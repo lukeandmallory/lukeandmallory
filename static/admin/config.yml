@@ -1,0 +1,113 @@
+backend:
+  name: bitbucket
+  repo: jordansowers/lukeandmallory
+  branch: master
+  auth_type: implicit
+  app_id: 44NpHeC4ctB63bHR9V
+  publish_mode: simple 
+
+media_folder: "uploads/spaces" # Cloudinary stores images here
+public_folder: "https://res.cloudinary.com/doq6da7n1/image/upload/" # Public URL path for images
+
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: doq6da7n1
+    api_key: 639795492574392
+    default_transformations:
+      - - fetch_format: auto
+        - quality: auto
+        - crop: limit
+        - width: auto  
+
+collections:
+  - name: "spaces"
+    label: "Spaces"
+    folder: "_posts/spaces"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string", default: "Spaces" }
+      - { label: "Meta Description", name: "meta", widget: "string", required: false}
+
+      # List of Items
+      - label: "List of Items"
+        name: "items"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Photo", name: "photo", widget: "image", required: true }
+          - { label: "Title", name: "title", widget: "string",  required: false  }
+          - { label: "Location", name: "location", widget: "string", required: false  }
+          - { label: "Year", name: "year", widget: "string", required: false }
+
+  - name: "lifestyle"
+    label: "Lifestyle"
+    folder: "_posts/lifestyle"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string", default: "Lifestyle" }
+      - { label: "Meta Description", name: "meta", widget: "string", required: false}
+      
+      # List of Items
+      - label: "List of Items"
+        name: "items"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Photo", name: "photo", widget: "image", required: true }
+          - { label: "Title", name: "title", widget: "string", required: false}
+          - { label: "Location", name: "location", widget: "string", required: false}
+          - { label: "Year", name: "year", widget: "string", required: false }
+
+  - name: "featured"
+    label: "Featured"
+    folder: "_posts/featured"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string", default: "Featured" }
+      - label: "List of Items"
+        name: "items"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Photo", name: "photo", widget: "image", required: true }
+          - {label: "Type", name: "type", widget: "select", options: ["spaces", "lifestyle"], required: true}
+
+  - name: "information"
+    label: "Information"
+    folder: "_posts/information"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string", default: "Information" }
+      - { label: "Bio", name: "bio", widget: "text" }
+      - { label: "Studio byline", name: "byline", widget: "text" }
+      - { label: "Phone Number", name: "phone", widget: "string" }
+      - { label: "Address", name: "address", widget: "text" }
+      - { label: "Email", name: "email", widget: "string" }
+      - { label: "Instagram Username", name: "instagram_username", widget: "string" }
+      - { label: "Instagram URL", name: "instagram_url", widget: "string" }
+      - { label: "Title of Clients", name: "clients_title", widget: "string" }
+      - { label: "Title of Press", name: "press_title", widget: "string" }
+      - { label: "Social Thumbnail", name: "image", widget: "image", required: false }
+
+      # List of Press (Renamed name to 'press_list')
+      - label: "List of Press"
+        name: "press_list"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Press Title", name: "press", widget: "string" }
+          - { label: "Press URL", name: "url", widget: "string", required: false } 
+
+      # List of Clients (Renamed name to 'clients_list')
+      - label: "List of Select Clients"
+        name: "clients_list"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Client Title", name: "client", widget: "string" }
+          - { label: "Client URL", name: "url", widget: "string", required: false } 

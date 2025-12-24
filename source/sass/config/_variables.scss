@@ -1,0 +1,85 @@
+/******************************************************************************
+ * Fonts
+*******************************************************************************/
+
+
+@font-face {
+  font-family: 'Season Semibold';
+    src: url('../fonts/SeasonSansTRIAL-Bold.eot');
+    src: url('../fonts/SeasonSansTRIAL-Bold.eot') format('embedded-opentype'),
+         url('../fonts/SeasonSansTRIAL-Bold.woff2') format('woff2'),
+         url('../fonts/SeasonSansTRIAL-Bold.woff') format('woff');
+  font-style: normal;
+}
+
+
+$font-family-sans-regular: 'Season Regular', arial, sans-serif;
+
+$font-family-sans-semibold: 'Season Semibold', arial, sans-serif;
+
+
+/******************************************************************************
+ * Colors
+*******************************************************************************/
+$black: #000;
+$white: #fff;
+$grey: #8d8d8d;
+
+
+
+
+/******************************************************************************
+ * Animations
+*******************************************************************************/
+$ease: cubic-bezier( 0.25, 0.1, 0.25, 1 );
+$ease-one: cubic-bezier( 0.9, 0, 0.1, 1 );
+$ease-two: cubic-bezier( 0.14, 1, 0.34, 1 );
+$ease-three: cubic-bezier( 0, 0, 0.2, 1 );
+$long-duration: 800ms;
+$base-duration: 400ms;
+$midi-duration: 300ms;
+$fast-duration: 200ms;
+
+
+
+
+/******************************************************************************
+ * Layering
+*******************************************************************************/
+$z_layer_10: 100;
+$z_layer_09: 90;
+$z_layer_08: 80;
+$z_layer_07: 70;
+$z_layer_06: 60;
+$z_layer_05: 50;
+$z_layer_04: 40;
+$z_layer_03: 30;
+$z_layer_02: 20;
+$z_layer_01: 10;
+$z_layer_behind: -1;
+$z_layer_infront: 1000;
+
+
+
+
+/******************************************************************************
+ * Breakpoints
+*******************************************************************************/
+$break-m: 600px;
+$break-l: 1000px;
+$break-xl: 1400px;
+$break-xxl: 1800px;
+$break-xxxl: 2000px;
+
+
+
+/******************************************************************************
+ * Grid
+*******************************************************************************/
+
+$grid-gap-s: 12px;
+$grid-gap-m: 16px;
+$grid-gap-l: 16px;
+$grid-gap-xl: 24px;
+$grid-gap-xxl: 24px;
+
